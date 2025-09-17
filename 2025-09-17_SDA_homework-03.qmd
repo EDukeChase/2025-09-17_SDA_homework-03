@@ -1,0 +1,78 @@
+---
+title: "Homework-03: Case-Control Point Data Homework (First- and Second-Order Properties)"
+author: "E. Duke Chase"
+date: today
+---
+```{r}
+#| label: setup
+#| include: false
+
+library(here)
+source(here::here("R", "setup.R"))
+```
+
+
+Instructions:  Answer the following questions and write your answers in a word processor.  Mathematical symbols should be written using the equation editor.  Appropriate graphics should be included.  The document may also be created in LaTeX, though this is NOT encouraged.
+
+# Problem 1 
+
+The `urkiola` data set in the **spatstat package** contains locations of birch (Betula celtiberica) and oak (Quercus robur) trees in a secondary wood in Urkiola Natural Park (Basque country, northern Spain). They are part of a more extensive dataset collected and analysed by Laskurain (2008). The coordinates of the trees are given in meters.  Let the “oak” trees be the cases and “birch” trees be the controls.
+
+## a.
+
+Create a plot of the of the point pattern that distinguishes between the two types of trees.  Do you notice any evidence of clusters?  Explain.
+
+## b.
+
+Create contour plots of the spatial density function for the oak and birch trees.  Use a bandwidth of 14.5 for the oak trees and 15 for the birch trees.  Do any differences jump out to you?
+
+## c.
+
+Estimate the log ratio of the spatial density of the oak trees relative to the birch trees ($r(s)$) using a bandwidth of 16.  Create a contour plot of the log ratio.  Which areas are most inconsistent with the belief that the spatial densities for the two types of trees are the same? 
+
+## d.
+
+Construct pointwise 95% tolerance envelopes for $r(s)$ using 499 data sets simulated under the random labeling hypothesis.  Plot the regions above and below the tolerance envelopes in different colors.  Overlay the contour plot of $\tilde{r}(s)$.  What can you conclude?
+
+
+## e. 
+
+Perform a global test of clustering using $\tilde{r}(s)$.  Is there convincing evidence of clustering of one group relative to the other for at least one location in the study area?.
+
+## f. 
+
+Construct a plot for the difference in K functions between the oak trees and the birch trees.  Also include min/max envelopes for this difference using 499 simulated data sets under the random labeling hypothesis.  Also construct 95% pointwise tolerance envelopes.  Also include the mean difference from the simulations.  Provide a legend labeling these things.  Are there any spatial scales for which the oak trees are more clustered than the birch trees in comparison to what we expect under the random labeling hypothesis (or vice versa)?  If so, what scales?
+
+## g. 
+Perform a global test for clustering of the oak trees relative to the birch trees using the $KD_+$ statistic.  Interpret the results.
+
+# Problem 2
+
+The `paracou` data set in the **spatstat** package contains data for Kimboto trees observed in Paracou, French Guiana.  Let the juveniles be the controls and adults be the cases.  Use a bandwidth of 40 when estimating the densities of the juveniles and 65 for the adults.  Use a bandwidth of 52.5 when estimating the log ratio of spatial densities.
+
+## a.
+Create a plot of the of the point pattern that distinguishes between the two types of trees.  Do you notice any evidence of clusters?  Explain.
+
+## b.
+Create contour plots of the spatial density function for the adult and juvenile trees.  Use a bandwidth of 65 for the adult trees and 40 for the juvenile trees.  Do any differences jump out to you?
+
+## c.
+Estimate the log ratio of the spatial density of the adult trees relative to the juvenile trees ($r(s)$) using a bandwidth of 52.5.  Create a contour plot of the log ratio.  Which areas are most inconsistent with the belief that the spatial densities for the two types of trees are the same? 
+
+## d.
+Construct pointwise 95% tolerance envelopes for $r(s)$ using 499 data sets simulated under the random labeling hypothesis.  Plot the regions above and below the tolerance envelopes in different colors.  Overlay the contour plot of $\tilde{r}(s)$).  What can you conclude?
+
+## e.
+Perform a global test of clustering using $\tilde{r}(s)$).  Is there convincing evidence of clustering of one group relative to the other for at least one location in the study area?.
+
+## f.
+Construct a plot for the difference in K functions between the adult trees and the juvenile trees.  Also include min/max envelopes for this difference using 499 simulated data sets under the random labeling hypothesis.  Also construct 95% pointwise tolerance envelopes.  Also include the mean difference from the simulations.  Provide a legend labeling these things.  Are there any spatial scales for which the adult trees are more clustered than the juvenile trees in comparison to what we expect under the random labeling hypothesis (or vice versa)?  If so, what scales?
+
+## g.
+Perform a global test for clustering of the adult trees relative to the juvenile trees using the $KD_+$ statistic.  Interpret the results.
+
+# Problem 3
+Let $\lambda_0(s)$ denote a control intensity function and $\lambda_1(s)$ denote a case intensity function defined over a study area $D$.  Assume that $\lambda_1(s)=c\lambda_0(s)$ for all $s\in D$.  Show that in this case, $r(s)=0$ for all $s\in D$.
+
+# Problem 4
+Let $\lambda_0(s)$ denote a control intensity function and $\lambda_1(s)$ denote a case intensity function defined over a study area $D$.  Assume that $\lambda_1(s)=c\lambda_0(s)$ for all $s\in D$..  Show that $f(s)=g(s)$ for all $s\in D$, where $f$ and $g$ are the spatial densities of the cases and controls, respectively.
